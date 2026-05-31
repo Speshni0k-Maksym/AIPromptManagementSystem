@@ -1,0 +1,57 @@
+﻿@model AIPromptManagementSystem.DTOs.CreatePromptVersionDto
+
+@{
+    ViewData["Title"] = "Create New Version";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Create New Version</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <strong>Current Version (v@ViewBag.CurrentVersion):</strong>
+                        <pre class="mt-2 mb-0 bg-light p-2 rounded">@ViewBag.CurrentText</pre>
+                    </div>
+
+                    <form asp-action="CreateVersion" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <input type="hidden" asp-for="PromptId" />
+
+                        <div class="mb-3">
+                            <label asp-for="PromptText" class="form-label">New Prompt Text * (min 20 characters)</label>
+                            <textarea asp-for="PromptText" class="form-control" rows="6" placeholder="Enter the new version of your prompt..."></textarea>
+                            <span asp-validation-for="PromptText" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ChangeNote" class="form-label">Change Note</label>
+                            <input asp-for="ChangeNote" class="form-control" placeholder="What changed in this version?" />
+                            <span asp-validation-for="ChangeNote" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CreatedBy" class="form-label">Your Name *</label>
+                            <input asp-for="CreatedBy" class="form-control" placeholder="Enter your name" />
+                            <span asp-validation-for="CreatedBy" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Details" asp-route-id="@Model.PromptId" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-warning">Create Version v@(ViewBag.CurrentVersion + 1)</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+}

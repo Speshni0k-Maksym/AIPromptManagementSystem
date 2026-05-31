@@ -1,0 +1,55 @@
+html {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f5f7fa;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.footer {
+    flex-shrink: 0;
+}
+
+.card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+
+pre {
+    background-color: #f8f9fa;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.timeline {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.navbar-brand i {
+    margin-right: 8px;
+}
+
+.btn i {
+    margin-right: 6px;
+}
+
+.rating-stars {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.alert i {
+    margin-right: 8px;
+}

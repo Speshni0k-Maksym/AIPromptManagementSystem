@@ -1,0 +1,55 @@
+﻿@model IEnumerable<AIPromptManagementSystem.Models.PromptUsageHistoryEntity>
+
+@{
+    ViewData["Title"] = "Usage History";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0"><i class="bi bi-clock-history"></i> Prompt Usage History</h4>
+        </div>
+        <div class="card-body">
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> No usage records found. Click "Use Prompt" on any prompt to create a record.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Used At</th>
+                                <th>Prompt Title</th>
+                                <th>User</th>
+                                <th>AI Tool</th>
+                                <th>Category</th>
+                                <th>Prompt ID</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var usage in Model)
+                            {
+                                <tr>
+                                    <td>@usage.UsedAt.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                                    <td>@usage.PromptTitle</td>
+                                    <td>@usage.UserName</td>
+                                    <td><span class="badge bg-info">@usage.AITool</span></td>
+                                    <td><span class="badge bg-secondary">@usage.Category</span></td>
+                                    <td>@usage.PromptId</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+}
